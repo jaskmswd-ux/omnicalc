@@ -18,6 +18,9 @@
   }
   </script>
   <meta name="google-site-verification" content="ZO1HcX6QEaLOqLX6pRyBOPjEUJEePAZzEc8Gzdf2olw" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8786056650076437"
+     crossorigin="anonymous"></script>
+  <link rel="canonical" href="https://jaskmswd-ux.github.io/omnicalc/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -1386,7 +1389,7 @@ function searchCalculatorsByDescription(rawQuery) {
 // ============================================================================
 // 4. STATE & ROUTER
 // ============================================================================
-const state = {
+window.state = {
   view: 'home',
   param: null,
   calcTab: 'mode1',
@@ -1394,10 +1397,10 @@ const state = {
 };
 
 function navigate(view, param = null) {
-  state.view = view;
-  state.param = param;
-  state.calcTab = 'mode1';
-  state.calcUnit = 'metric';
+  window.state.view = view;
+  window.state.param = param;
+  window.state.calcTab = 'mode1';
+  window.state.calcUnit = 'metric';
   document.getElementById('mobileDrawer').classList.remove('open');
   document.getElementById('globalSearchDropdown').classList.remove('open');
   renderApp();
@@ -1417,12 +1420,12 @@ function renderNav() {
   ];
 
   const isActive = (it) => {
-    if (state.view === it.view && state.param === it.param) return true;
-    if (state.view === 'calc' && it.view === 'category') {
-      const c = CALCULATORS.find(x => x.id === state.param);
+    if (window.state.view === it.view && window.state.param === it.param) return true;
+    if (window.state.view === 'calc' && it.view === 'category') {
+      const c = CALCULATORS.find(x => x.id === window.state.param);
       return c && c.cat === it.param;
     }
-    if (state.view === 'article' && it.view === 'blog') return true;
+    if (window.state.view === 'article' && it.view === 'blog') return true;
     return false;
   };
 
@@ -2136,10 +2139,10 @@ function mountCalculatorEngine(calcId) {
   if (calcId === 'bmi-calculator') {
     ws.innerHTML = `
       <div class="btn-row">
-        <button class="btn btn-tab ${state.calcUnit === 'metric' ? 'active' : ''}" onclick="state.calcUnit='metric'; mountCalculatorEngine('bmi-calculator')">Metric (cm / kg)</button>
-        <button class="btn btn-tab ${state.calcUnit === 'imperial' ? 'active' : ''}" onclick="state.calcUnit='imperial'; mountCalculatorEngine('bmi-calculator')">Imperial (ft, in / lb)</button>
+        <button class="btn btn-tab ${window.state.calcUnit === 'metric' ? 'active' : ''}" onclick="window.state.calcUnit='metric'; mountCalculatorEngine('bmi-calculator')">Metric (cm / kg)</button>
+        <button class="btn btn-tab ${window.state.calcUnit === 'imperial' ? 'active' : ''}" onclick="window.state.calcUnit='imperial'; mountCalculatorEngine('bmi-calculator')">Imperial (ft, in / lb)</button>
       </div>
-      ${state.calcUnit === 'metric'
+      ${window.state.calcUnit === 'metric'
         ? `<div class="form-grid cols-2"><div class="field"><label>Height (cm)</label><input type="number" id="b_cm" value="178" min="50" max="260" /></div><div class="field"><label>Weight (kg)</label><input type="number" id="b_kg" value="75" min="15" max="350" /></div></div>`
         : `<div class="form-grid cols-3"><div class="field"><label>Height (ft)</label><input type="number" id="b_ft" value="5" min="2" max="8" /></div><div class="field"><label>Inches (in)</label><input type="number" id="b_in" value="10" min="0" max="11" /></div><div class="field"><label>Weight (lb)</label><input type="number" id="b_lb" value="165" min="30" max="700" /></div></div>`
       }
@@ -2147,7 +2150,7 @@ function mountCalculatorEngine(calcId) {
     `;
     const runBmi = () => {
       let bmi = 0;
-      if (state.calcUnit === 'metric') {
+      if (window.state.calcUnit === 'metric') {
         const m = Math.max(0.5, safeNum(document.getElementById('b_cm').value, 178) / 100);
         const kg = Math.max(1, safeNum(document.getElementById('b_kg').value, 75));
         bmi = safeDiv(kg, m * m, 0);
@@ -2185,14 +2188,14 @@ function mountCalculatorEngine(calcId) {
   if (calcId === 'body-fat-calculator') {
     ws.innerHTML = `
       <div class="btn-row">
-        <button class="btn btn-tab ${state.calcTab === 'mode1' ? 'active' : ''}" onclick="state.calcTab='mode1'; mountCalculatorEngine('body-fat-calculator')">Male</button>
-        <button class="btn btn-tab ${state.calcTab === 'mode2' ? 'active' : ''}" onclick="state.calcTab='mode2'; mountCalculatorEngine('body-fat-calculator')">Female</button>
+        <button class="btn btn-tab ${window.state.calcTab === 'mode1' ? 'active' : ''}" onclick="window.state.calcTab='mode1'; mountCalculatorEngine('body-fat-calculator')">Male</button>
+        <button class="btn btn-tab ${window.state.calcTab === 'mode2' ? 'active' : ''}" onclick="window.state.calcTab='mode2'; mountCalculatorEngine('body-fat-calculator')">Female</button>
       </div>
       <div class="form-grid cols-2">
         <div class="field"><label>Height (cm)</label><input type="number" id="bf_h" value="178" min="100" /></div>
         <div class="field"><label>Waist (cm)</label><input type="number" id="bf_w" value="84" min="40" /></div>
         <div class="field"><label>Neck (cm)</label><input type="number" id="bf_n" value="39" min="20" /></div>
-        ${state.calcTab === 'mode2' ? `<div class="field"><label>Hip (cm)</label><input type="number" id="bf_hip" value="96" min="50" /></div>` : ''}
+        ${window.state.calcTab === 'mode2' ? `<div class="field"><label>Hip (cm)</label><input type="number" id="bf_hip" value="96" min="50" /></div>` : ''}
       </div>
       <div id="calcOutput"></div>
     `;
@@ -2200,8 +2203,8 @@ function mountCalculatorEngine(calcId) {
       const h = Math.max(100, safeNum(document.getElementById('bf_h').value, 178));
       const w = Math.max(40, safeNum(document.getElementById('bf_w').value, 84));
       const n = Math.max(20, safeNum(document.getElementById('bf_n').value, 39));
-      const hip = state.calcTab === 'mode2' ? Math.max(50, safeNum(document.getElementById('bf_hip').value, 96)) : 0;
-      const bf = state.calcTab === 'mode1'
+      const hip = window.state.calcTab === 'mode2' ? Math.max(50, safeNum(document.getElementById('bf_hip').value, 96)) : 0;
+      const bf = window.state.calcTab === 'mode1'
         ? 495 / (1.0324 - 0.19077 * Math.log10(Math.max(5, w - n)) + 0.15456 * Math.log10(h)) - 450
         : 495 / (1.29579 - 0.35004 * Math.log10(Math.max(5, w + hip - n)) + 0.22100 * Math.log10(h)) - 450;
       document.getElementById('calcOutput').innerHTML = `<div class="result-panel"><div class="result-main-label">Estimated Body Fat</div><div class="result-main-val">${Math.max(3, Math.min(60, safeNum(bf, 16))).toFixed(1)}%</div></div>`;
@@ -2279,9 +2282,9 @@ function mountCalculatorEngine(calcId) {
   if (calcId === 'percentage-calculator') {
     ws.innerHTML = `
       <div class="btn-row">
-        <button class="btn btn-tab ${state.calcTab === 'mode1' ? 'active' : ''}" onclick="state.calcTab='mode1'; mountCalculatorEngine('percentage-calculator')">X% of Y</button>
-        <button class="btn btn-tab ${state.calcTab === 'mode2' ? 'active' : ''}" onclick="state.calcTab='mode2'; mountCalculatorEngine('percentage-calculator')">X is what % of Y</button>
-        <button class="btn btn-tab ${state.calcTab === 'mode3' ? 'active' : ''}" onclick="state.calcTab='mode3'; mountCalculatorEngine('percentage-calculator')">Percentage Change</button>
+        <button class="btn btn-tab ${window.state.calcTab === 'mode1' ? 'active' : ''}" onclick="window.state.calcTab='mode1'; mountCalculatorEngine('percentage-calculator')">X% of Y</button>
+        <button class="btn btn-tab ${window.state.calcTab === 'mode2' ? 'active' : ''}" onclick="window.state.calcTab='mode2'; mountCalculatorEngine('percentage-calculator')">X is what % of Y</button>
+        <button class="btn btn-tab ${window.state.calcTab === 'mode3' ? 'active' : ''}" onclick="window.state.calcTab='mode3'; mountCalculatorEngine('percentage-calculator')">Percentage Change</button>
       </div>
       <div class="form-grid cols-2">
         <div class="field"><label>First Value (X)</label><input type="number" id="pct_x" value="20" /></div>
@@ -2292,8 +2295,8 @@ function mountCalculatorEngine(calcId) {
     const runPct = () => {
       const x = safeNum(document.getElementById('pct_x').value, 0);
       const y = safeNum(document.getElementById('pct_y').value, 0);
-      const val = state.calcTab === 'mode1' ? fmtNum((x / 100) * y, 4)
-        : state.calcTab === 'mode2' ? fmtNum(safeDiv(x, y, 0) * 100, 2) + '%'
+      const val = window.state.calcTab === 'mode1' ? fmtNum((x / 100) * y, 4)
+        : window.state.calcTab === 'mode2' ? fmtNum(safeDiv(x, y, 0) * 100, 2) + '%'
         : fmtNum(safeDiv(y - x, Math.abs(x), 0) * 100, 2) + '%';
       document.getElementById('calcOutput').innerHTML = `<div class="result-panel"><div class="result-main-label">Result</div><div class="result-main-val">${val}</div></div>`;
     };
@@ -2331,10 +2334,127 @@ function mountCalculatorEngine(calcId) {
         const raw = document.getElementById('sciInput').value.trim();
         if (!raw) { out.textContent = '= 0'; return '0'; }
         const toRad = (x) => (x * Math.PI) / 180;
-        const scope = { sin: x => Math.sin(toRad(x)), cos: x => Math.cos(toRad(x)), tan: x => Math.tan(toRad(x)), sqrt: x => x < 0 ? NaN : Math.sqrt(x), log: x => x <= 0 ? NaN : Math.log10(x), ln: x => x <= 0 ? NaN : Math.log(x), pi: Math.PI, e: Math.E, ANS: safeNum(window.sciAns, 0) };
-        const clean = raw.replace(/π/g, 'pi').replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
-        if (/[^0-9+\-*/().,\sA-Za-z*]/.test(clean)) throw new Error('Err');
-        const val = new Function(...Object.keys(scope), `return (${clean});`)(...Object.values(scope));
+        const ansVal = safeNum(window.sciAns, 0);
+        const expr = raw
+          .replace(/π/gi, `(${Math.PI})`)
+          .replace(/\be\b/gi, `(${Math.E})`)
+          .replace(/\bANS\b/gi, `(${ansVal})`)
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/\^/g, '**')
+          .replace(/\bsin\s*\(/gi, 'Math.sin((' + (Math.PI / 180) + ')*(')
+          .replace(/\bcos\s*\(/gi, 'Math.cos((' + (Math.PI / 180) + ')*(')
+          .replace(/\btan\s*\(/gi, 'Math.tan((' + (Math.PI / 180) + ')*(')
+          .replace(/\bsqrt\s*\(/gi, 'Math.sqrt(')
+          .replace(/\blog\s*\(/gi, 'Math.log10(')
+          .replace(/\bln\s*\(/gi, 'Math.log(');
+
+        // Close extra parenthesis introduced for degree conversion in sin/cos/tan
+        let adjusted = expr.replace(/Math\.(sin|cos|tan)\(\(([^)]+)\)\*\(([^)]+)\)/g, (_, fn, degFactor, inner) => {
+          const parenBalance = (inner.match(/\(/g) || []).length - (inner.match(/\)/g) || []).length;
+          return `Math.${fn}(${degFactor} * (${inner}${')'.repeat(Math.max(0, parenBalance))})`;
+        });
+
+        // Safe tokenizer + recursive descent parser (no eval or Function)
+        const tokens = [];
+        let i = 0;
+        while (i < adjusted.length) {
+          const ch = adjusted[i];
+          if (/\s/.test(ch)) { i++; continue; }
+          if (/[0-9.]/.test(ch)) {
+            let num = '';
+            while (i < adjusted.length && /[0-9.eE+-]/.test(adjusted[i])) {
+              if ((adjusted[i] === '+' || adjusted[i] === '-') && !/[eE]$/.test(num)) break;
+              num += adjusted[i++];
+            }
+            const parsed = Number(num);
+            if (!Number.isFinite(parsed)) throw new Error('NumErr');
+            tokens.push({ type: 'num', value: parsed });
+            continue;
+          }
+          if (adjusted.slice(i, i + 12) === 'Math.log10(') { tokens.push({ type: 'fn', name: 'log10' }); i += 11; continue; }
+          if (adjusted.slice(i, i + 9) === 'Math.sin(') { tokens.push({ type: 'fn', name: 'sin' }); i += 9; continue; }
+          if (adjusted.slice(i, i + 9) === 'Math.cos(') { tokens.push({ type: 'fn', name: 'cos' }); i += 9; continue; }
+          if (adjusted.slice(i, i + 9) === 'Math.tan(') { tokens.push({ type: 'fn', name: 'tan' }); i += 9; continue; }
+          if (adjusted.slice(i, i + 10) === 'Math.sqrt(') { tokens.push({ type: 'fn', name: 'sqrt' }); i += 10; continue; }
+          if (adjusted.slice(i, i + 9) === 'Math.log(') { tokens.push({ type: 'fn', name: 'ln' }); i += 9; continue; }
+          if (adjusted.slice(i, i + 2) === '**') { tokens.push({ type: 'op', value: '**' }); i += 2; continue; }
+          if ('+-*/()'.includes(ch)) {
+            tokens.push({ type: ch === '(' || ch === ')' ? ch : 'op', value: ch });
+            i++;
+            continue;
+          }
+          throw new Error('TokenErr');
+        }
+
+        let pos = 0;
+        const peek = () => tokens[pos];
+        const consume = () => tokens[pos++];
+
+        function parseExpr() { return parseAddSub(); }
+        function parseAddSub() {
+          let left = parseMulDiv();
+          while (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const right = parseMulDiv();
+            left = op === '+' ? left + right : left - right;
+          }
+          return left;
+        }
+        function parseMulDiv() {
+          let left = parsePow();
+          while (peek() && peek().type === 'op' && (peek().value === '*' || peek().value === '/')) {
+            const op = consume().value;
+            const right = parsePow();
+            left = op === '*' ? left * right : left / right;
+          }
+          return left;
+        }
+        function parsePow() {
+          let base = parseUnary();
+          if (peek() && peek().type === 'op' && peek().value === '**') {
+            consume();
+            const exp = parsePow();
+            base = Math.pow(base, exp);
+          }
+          return base;
+        }
+        function parseUnary() {
+          if (peek() && peek().type === 'op' && (peek().value === '+' || peek().value === '-')) {
+            const op = consume().value;
+            const v = parseUnary();
+            return op === '-' ? -v : v;
+          }
+          return parsePrimary();
+        }
+        function parsePrimary() {
+          const t = peek();
+          if (!t) throw new Error('End');
+          if (t.type === 'num') { consume(); return t.value; }
+          if (t.type === '(') {
+            consume();
+            const v = parseExpr();
+            if (!peek() || peek().type !== ')') throw new Error('Paren');
+            consume();
+            return v;
+          }
+          if (t.type === 'fn') {
+            consume();
+            const arg = parseExpr();
+            if (!peek() || peek().type !== ')') throw new Error('FnParen');
+            consume();
+            if (t.name === 'sin') return Math.sin(toRad(arg));
+            if (t.name === 'cos') return Math.cos(toRad(arg));
+            if (t.name === 'tan') return Math.tan(toRad(arg));
+            if (t.name === 'sqrt') return arg < 0 ? NaN : Math.sqrt(arg);
+            if (t.name === 'log10') return arg <= 0 ? NaN : Math.log10(arg);
+            if (t.name === 'ln') return arg <= 0 ? NaN : Math.log(arg);
+          }
+          throw new Error('Primary');
+        }
+
+        const val = parseExpr();
+        if (pos !== tokens.length) throw new Error('Trailing');
         if (typeof val !== 'number' || !Number.isFinite(val)) throw new Error('Err');
         const str = Number(val.toFixed(10)).toString();
         out.textContent = '= ' + str;
@@ -2494,16 +2614,16 @@ function mountCalculatorEngine(calcId) {
 function renderApp() {
   renderNav();
   const root = document.getElementById('appRoot');
-  if (state.view === 'home') root.innerHTML = renderHome();
-  else if (state.view === 'category') root.innerHTML = renderCategory(state.param);
-  else if (state.view === 'calc') {
-    root.innerHTML = renderCalculatorPage(state.param);
-    mountCalculatorEngine(state.param);
+  if (window.state.view === 'home') root.innerHTML = renderHome();
+  else if (window.state.view === 'category') root.innerHTML = renderCategory(window.state.param);
+  else if (window.state.view === 'calc') {
+    root.innerHTML = renderCalculatorPage(window.state.param);
+    mountCalculatorEngine(window.state.param);
   }
-  else if (state.view === 'blog') root.innerHTML = renderBlog();
-  else if (state.view === 'article') root.innerHTML = renderArticle(state.param);
-  else if (state.view === 'about') root.innerHTML = renderAbout();
-  else if (state.view === 'contact') root.innerHTML = renderContact();
+  else if (window.state.view === 'blog') root.innerHTML = renderBlog();
+  else if (window.state.view === 'article') root.innerHTML = renderArticle(window.state.param);
+  else if (window.state.view === 'about') root.innerHTML = renderAbout();
+  else if (window.state.view === 'contact') root.innerHTML = renderContact();
   else root.innerHTML = renderHome();
 }
 
@@ -2511,10 +2631,15 @@ document.getElementById('mobileMenuBtn').addEventListener('click', () => {
   document.getElementById('mobileDrawer').classList.toggle('open');
 });
 
-window.addEventListener('DOMContentLoaded', () => {
+function bootOmniCalc() {
   setupSearch();
   renderApp();
-});
+}
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', bootOmniCalc);
+} else {
+  bootOmniCalc();
+}
 </script>
 </body>
 </html>
