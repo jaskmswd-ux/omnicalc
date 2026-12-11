@@ -41,19 +41,25 @@
       --radius-pill: 999px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html, body {
+    html {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
       background-color: var(--bg-main);
       color: var(--text-main);
       font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
-      overflow-x: hidden;
+      max-width: 100%;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -63,7 +69,7 @@
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; }
+    button, input, select, textarea { font-family: inherit; max-width: 100%; }
 
     .container {
       width: 100%;
@@ -77,31 +83,33 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      width: 100%;
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      min-height: 68px;
+      gap: 8px;
+      min-height: 64px;
       padding: 6px 0;
+      flex-wrap: nowrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       cursor: pointer;
       flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--radius-control);
       background: linear-gradient(135deg, #10b981, #059669);
       display: flex;
@@ -109,19 +117,21 @@
       justify-content: center;
       color: #fff;
       box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+      flex-shrink: 0;
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       font-weight: 800;
       line-height: 1.15;
     }
 
     .brand-sub {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       color: var(--emerald);
       display: block;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -162,20 +172,28 @@
     /* Search Box */
     .search-wrap {
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
+      min-width: 0;
       max-width: 320px;
     }
 
     .search-input {
       width: 100%;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      padding: 8px 12px 8px 36px;
+      padding: 8px 10px 8px 32px;
       border-radius: var(--radius-control);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       outline: none;
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    @media (max-width: 480px) {
+      .brand-sub { display: none; }
+      .brand-title { font-size: 0.96rem; }
+      .search-input { font-size: 0.78rem; padding: 7px 8px 7px 30px; }
     }
 
     .search-input:focus {
@@ -185,7 +203,7 @@
 
     .search-icon {
       position: absolute;
-      left: 11px;
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-dim);
@@ -194,7 +212,7 @@
 
     .search-dropdown {
       position: fixed;
-      top: 70px;
+      top: 66px;
       left: 12px;
       right: 12px;
       max-width: 560px;
@@ -203,7 +221,7 @@
       border: 1px solid var(--border-hover);
       border-radius: var(--radius-card);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.78);
-      max-height: 72vh;
+      max-height: 70vh;
       overflow-y: auto;
       z-index: 120;
       display: none;
@@ -240,12 +258,14 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .search-item-desc {
       font-size: 0.78rem;
       color: var(--text-muted);
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .search-meta-row {
@@ -284,8 +304,8 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: var(--radius-control);
       display: flex;
       align-items: center;
@@ -306,7 +326,7 @@
 
     /* Hero */
     .hero {
-      padding: 40px 0 28px;
+      padding: 32px 0 22px;
       text-align: center;
     }
 
@@ -317,32 +337,35 @@
       background: var(--emerald-soft);
       color: var(--emerald);
       border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      max-width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 4vw, 2.55rem);
+      font-size: clamp(1.45rem, 4.2vw, 2.5rem);
       font-weight: 800;
-      line-height: 1.22;
+      line-height: 1.24;
       color: var(--text-main);
       max-width: 860px;
-      margin: 0 auto 12px;
+      margin: 0 auto 10px;
+      overflow-wrap: anywhere;
     }
 
     .hero p {
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       max-width: 680px;
-      margin: 0 auto 22px;
+      margin: 0 auto 18px;
     }
 
     .hero-search {
       max-width: 620px;
-      margin: 0 auto 16px;
+      margin: 0 auto 12px;
+      width: 100%;
     }
 
     .hero-search input {
@@ -350,9 +373,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      padding: 13px 18px;
+      padding: 12px 15px;
       border-radius: 14px;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       outline: none;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       transition: border-color 0.18s ease, box-shadow 0.18s ease;
@@ -367,7 +390,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       max-width: 720px;
       margin: 0 auto;
     }
@@ -376,9 +399,9 @@
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: var(--radius-pill);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.16s ease;
@@ -420,52 +443,26 @@
       transform: translateY(-1px);
     }
 
-    /* Ad Slots */
-    .ad-slot {
-      background: rgba(17, 24, 39, 0.72);
-      border: 1px dashed var(--border-soft);
-      border-radius: var(--radius-card);
-      padding: 13px 16px;
-      text-align: center;
-      color: var(--text-dim);
-      margin: 20px 0;
-    }
-
-    .ad-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      background: var(--bg-elevated);
-      color: var(--text-muted);
-      padding: 2px 9px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 4px;
-    }
-
-    .ad-text { font-size: 0.8rem; color: var(--text-muted); }
-
     /* Sections & Cards */
-    .section { padding: 22px 0; }
+    .section { padding: 18px 0; }
     .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .section-title { font-size: 1.24rem; font-weight: 800; color: var(--text-main); }
-    .section-sub { font-size: 0.84rem; color: var(--text-muted); }
+    .section-title { font-size: 1.18rem; font-weight: 800; color: var(--text-main); }
+    .section-sub { font-size: 0.83rem; color: var(--text-muted); }
 
-    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
     @media (min-width: 640px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
 
     @media (min-width: 1024px) {
@@ -477,8 +474,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-card);
-      padding: 18px;
+      padding: 16px;
+      min-width: 0;
       transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    @media (min-width: 640px) {
+      .card { padding: 18px; }
     }
 
     .card-click { cursor: pointer; }
@@ -489,13 +491,13 @@
     }
 
     .cat-icon {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: var(--radius-control);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
@@ -506,6 +508,7 @@
       border-radius: var(--radius-pill);
       font-size: 0.72rem;
       font-weight: 700;
+      max-width: 100%;
     }
 
     /* Breadcrumbs */
@@ -516,61 +519,66 @@
       justify-content: space-between;
       gap: 8px;
       padding: 14px 0 8px;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .crumb-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .crumb-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
     .crumb-link { color: var(--emerald); cursor: pointer; font-weight: 600; }
     .crumb-link:hover { text-decoration: underline; }
     .seo-pill {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: var(--radius-pill);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--text-dim);
+      max-width: 100%;
+      overflow-wrap: anywhere;
     }
 
     /* Calculator Workspace */
     .calc-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
     @media (min-width: 980px) {
-      .calc-layout { grid-template-columns: minmax(0, 1fr) 320px; }
+      .calc-layout { grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
     }
 
     .calc-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-panel);
-      padding: 20px;
+      padding: 16px;
+      min-width: 0;
     }
 
     @media (min-width: 640px) {
-      .calc-box { padding: 26px; }
+      .calc-box { padding: 24px; }
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-      margin-bottom: 18px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
     }
 
     @media (min-width: 600px) {
-      .form-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-      .form-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .form-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .form-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     }
+
+    .field { min-width: 0; }
 
     .field label {
       display: block;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 6px;
@@ -578,12 +586,13 @@
 
     .field input, .field select, .field textarea {
       width: 100%;
+      min-width: 0;
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
       color: var(--text-main);
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: var(--radius-control);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 600;
       outline: none;
       font-variant-numeric: tabular-nums;
@@ -598,14 +607,14 @@
     .btn-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 18px;
     }
 
     .btn {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: var(--radius-control);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border: 1px solid transparent;
       cursor: pointer;
@@ -614,13 +623,14 @@
       justify-content: center;
       gap: 6px;
       transition: all 0.16s ease;
+      max-width: 100%;
     }
 
     .btn-primary { background: var(--emerald); color: #052e16; }
     .btn-primary:hover { background: #34d399; }
     .btn-secondary { background: var(--bg-elevated); color: var(--text-main); border-color: var(--border-soft); }
     .btn-secondary:hover { border-color: var(--border-hover); }
-    .btn-tab { background: var(--bg-input); color: var(--text-muted); border-color: var(--border-soft); padding: 8px 14px; font-size: 0.81rem; border-radius: var(--radius-pill); }
+    .btn-tab { background: var(--bg-input); color: var(--text-muted); border-color: var(--border-soft); padding: 8px 13px; font-size: 0.8rem; border-radius: var(--radius-pill); }
     .btn-tab.active { background: var(--emerald-soft); color: var(--emerald); border-color: rgba(16, 185, 129, 0.42); }
 
     /* Results & Visuals */
@@ -628,22 +638,28 @@
       background: linear-gradient(135deg, rgba(16, 185, 129, 0.11), rgba(15, 23, 42, 0.96));
       border: 1px solid rgba(16, 185, 129, 0.35);
       border-radius: var(--radius-card);
-      padding: 18px;
+      padding: 16px;
+      min-width: 0;
     }
 
-    .result-main-label { font-size: 0.81rem; color: var(--emerald); font-weight: 700; }
+    @media (min-width: 640px) {
+      .result-panel { padding: 18px; }
+    }
+
+    .result-main-label { font-size: 0.8rem; color: var(--emerald); font-weight: 700; }
     .result-main-val {
-      font-size: 1.85rem;
+      font-size: clamp(1.35rem, 5vw, 1.85rem);
       font-weight: 800;
       color: #fff;
       margin: 4px 0 12px;
-      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.25;
       font-variant-numeric: tabular-nums;
     }
 
     .breakdown-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
       margin-top: 12px;
     }
@@ -653,15 +669,17 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-control);
       padding: 10px 12px;
+      min-width: 0;
     }
 
     .stat-mini span { display: block; font-size: 0.74rem; color: var(--text-muted); }
     .stat-mini strong {
       display: block;
-      font-size: 1.02rem;
+      font-size: 0.98rem;
       color: var(--text-main);
       margin-top: 2px;
       font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
     }
 
     .bar-track {
@@ -699,12 +717,14 @@
 
     .bmi-labels {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      font-size: 0.72rem;
+      gap: 4px;
+      font-size: 0.7rem;
       color: var(--text-muted);
     }
 
-    .legend-row { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--text-muted); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.78rem; color: var(--text-muted); }
     .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
 
     /* Scientific Keypad */
@@ -712,22 +732,28 @@
       background: var(--bg-input);
       border: 1px solid var(--border-soft);
       border-radius: 14px;
-      padding: 14px;
+      padding: 12px 14px;
       margin-bottom: 12px;
       text-align: right;
     }
 
-    .sci-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .sci-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
     .sci-key {
       background: var(--bg-elevated);
       border: 1px solid var(--border-soft);
       color: #fff;
-      padding: 12px 6px;
+      padding: 11px 4px;
       border-radius: 11px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: background 0.15s ease;
+      min-width: 0;
+    }
+
+    @media (min-width: 480px) {
+      .sci-grid { gap: 8px; }
+      .sci-key { padding: 12px 6px; font-size: 0.88rem; }
     }
 
     .sci-key:hover { background: #29384f; }
@@ -737,7 +763,7 @@
 
     .table-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: var(--radius-control); }
     table { width: 100%; border-collapse: collapse; font-size: 0.82rem; text-align: left; font-variant-numeric: tabular-nums; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
     th { background: var(--bg-elevated); color: var(--text-muted); font-weight: 700; }
 
     /* FAQ */
@@ -747,23 +773,24 @@
       background: transparent;
       border: none;
       color: var(--text-main);
-      padding: 15px 18px;
+      padding: 14px 16px;
       text-align: left;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       cursor: pointer;
     }
-    .faq-a { padding: 0 18px 15px; color: var(--text-muted); font-size: 0.88rem; display: none; }
+    .faq-a { padding: 0 16px 14px; color: var(--text-muted); font-size: 0.87rem; display: none; }
     .faq-item.open .faq-a { display: block; }
 
     .affiliate-card {
       background: linear-gradient(135deg, rgba(59, 130, 246, 0.13), rgba(17, 24, 39, 0.96));
       border: 1px solid rgba(59, 130, 246, 0.32);
       border-radius: var(--radius-card);
-      padding: 18px;
+      padding: 16px;
       margin-top: 16px;
     }
 
@@ -771,33 +798,15 @@
     .footer {
       background: var(--bg-card);
       border-top: 1px solid var(--border);
-      margin-top: 48px;
-      padding: 36px 0 86px;
+      margin-top: 40px;
+      padding: 32px 0 36px;
     }
 
-    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-bottom: 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr; gap: 22px; margin-bottom: 24px; }
     @media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
 
     .footer-link { display: block; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 8px; cursor: pointer; }
     .footer-link:hover { color: var(--emerald); }
-
-    .sticky-mobile-ad {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(17, 24, 39, 0.97);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border-hover);
-      padding: 8px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      z-index: 60;
-    }
-
-    @media (min-width: 1024px) { .sticky-mobile-ad { display: none; } }
 
     .status-pill {
       display: inline-flex;
@@ -808,13 +817,13 @@
       border: 1px solid rgba(16, 185, 129, 0.3);
       padding: 4px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.77rem;
+      font-size: 0.75rem;
       font-weight: 700;
     }
 
-    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
-    .prose p { margin-bottom: 12px; color: var(--text-muted); font-size: 0.93rem; }
-    .prose h3 { margin: 18px 0 8px; color: var(--text-main); font-size: 1.04rem; }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+    .prose p { margin-bottom: 12px; color: var(--text-muted); font-size: 0.92rem; overflow-wrap: anywhere; }
+    .prose h3 { margin: 18px 0 8px; color: var(--text-main); font-size: 1.02rem; }
   </style>
 </head>
 <body>
@@ -861,11 +870,6 @@
 
   <footer class="footer">
     <div class="container">
-      <div class="ad-slot" style="margin-top:0; margin-bottom:28px;">
-        <span class="ad-tag">Footer Leaderboard Ad (728×90)</span>
-        <div class="ad-text">AdSense &amp; display network placeholder slot</div>
-      </div>
-
       <div class="footer-grid">
         <div>
           <div class="brand" onclick="navigate('home')" style="margin-bottom:12px;">
@@ -915,14 +919,6 @@
       </div>
     </div>
   </footer>
-
-  <div class="sticky-mobile-ad" id="stickyMobileAd">
-    <div>
-      <span class="ad-tag" style="margin:0 0 2px;">Sticky Mobile Ad</span>
-      <div style="font-size:0.75rem; color:var(--text-muted);">Responsive mobile banner slot (320×50)</div>
-    </div>
-    <button onclick="document.getElementById('stickyMobileAd').style.display='none'" style="background:var(--bg-elevated); border:1px solid var(--border-soft); color:var(--text-muted); border-radius:9px; padding:5px 10px; font-size:0.76rem; cursor:pointer;">Close ✕</button>
-  </div>
 
 <script>
 // ============================================================================
@@ -1314,7 +1310,7 @@ function setupSearch() {
 }
 
 // ============================================================================
-// 5. BREADCRUMBS & ADS
+// 5. BREADCRUMBS
 // ============================================================================
 function renderBreadcrumbs(trail, seoPath) {
   return `
@@ -1326,15 +1322,6 @@ function renderBreadcrumbs(trail, seoPath) {
         `).join('')}
       </div>
       <div class="seo-pill">omnicalc.io${seoPath}</div>
-    </div>
-  `;
-}
-
-function renderAdBanner(title, desc) {
-  return `
-    <div class="ad-slot">
-      <span class="ad-tag">${title}</span>
-      <div class="ad-text">${desc}</div>
     </div>
   `;
 }
@@ -1361,8 +1348,6 @@ function renderHome() {
         <div id="heroSearchResults" class="hero-desc-cards"></div>
       </div>
     </section>
-
-    ${renderAdBanner('Header Leaderboard Ad (728×90)', 'Top-of-page display ad slot ready for Google AdSense')}
 
     <section class="section">
       <div class="section-head">
@@ -1410,17 +1395,15 @@ function renderHome() {
       </div>
     </section>
 
-    ${renderAdBanner('In-Content Ad Slot', 'Responsive mid-page advertisement placement')}
-
     <section class="section">
-      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+      <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
         <div class="card">
           <h3 style="font-size:1.04rem; font-weight:800; margin-bottom:12px; color:var(--emerald);">Popular Calculators</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             ${popular.map(c => `
-              <div onclick="navigate('calc', '${c.id}')" style="padding:10px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.87rem; font-weight:700;">${c.name}</span>
-                <span style="font-size:0.75rem; color:var(--emerald);">Use →</span>
+              <div onclick="navigate('calc', '${c.id}')" style="padding:10px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.86rem; font-weight:700;">${c.name}</span>
+                <span style="font-size:0.75rem; color:var(--emerald); flex-shrink:0;">Use →</span>
               </div>
             `).join('')}
           </div>
@@ -1430,9 +1413,9 @@ function renderHome() {
           <h3 style="font-size:1.04rem; font-weight:800; margin-bottom:12px; color:var(--blue);">Recently Added</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             ${recent.map(c => `
-              <div onclick="navigate('calc', '${c.id}')" style="padding:10px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-size:0.87rem; font-weight:700;">${c.name}</span>
-                <span style="font-size:0.75rem; color:var(--blue);">Try →</span>
+              <div onclick="navigate('calc', '${c.id}')" style="padding:10px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:12px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <span style="font-size:0.86rem; font-weight:700;">${c.name}</span>
+                <span style="font-size:0.75rem; color:var(--blue); flex-shrink:0;">Try →</span>
               </div>
             `).join('')}
           </div>
@@ -1466,7 +1449,7 @@ function renderHome() {
           <div class="faq-item ${idx === 0 ? 'open' : ''}" id="faq-${idx}">
             <button class="faq-q" onclick="document.getElementById('faq-${idx}').classList.toggle('open')">
               <span>${item.q}</span>
-              <span style="color:var(--emerald);">+</span>
+              <span style="color:var(--emerald); flex-shrink:0;">+</span>
             </button>
             <div class="faq-a">${item.a}</div>
           </div>
@@ -1501,7 +1484,7 @@ function syncHeroSearch(val) {
     const cat = CATEGORIES.find(x => x.id === calc.cat);
     return `
       <div class="hero-match-card" onclick="navigate('calc', '${calc.id}')">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
           <span style="font-size:0.9rem; font-weight:800; color:#fff;">${highlightMatch(calc.name, q)}</span>
           <span class="badge" style="background:${cat.bg}; color:${cat.color};">${cat ? cat.name : ''}</span>
         </div>
@@ -1526,11 +1509,9 @@ function renderCategory(catId) {
 
     <div class="card" style="margin-bottom:20px; border-color:${cat.color}55;">
       <span class="badge" style="background:${cat.bg}; color:${cat.color}; margin-bottom:8px;">${list.length} Calculators</span>
-      <h1 style="font-size:1.55rem; font-weight:800; margin-bottom:6px;">${cat.name}</h1>
+      <h1 style="font-size:clamp(1.3rem, 3.8vw, 1.55rem); font-weight:800; margin-bottom:6px;">${cat.name}</h1>
       <p style="color:var(--text-muted); font-size:0.92rem;">${cat.desc}</p>
     </div>
-
-    ${renderAdBanner('Category Banner Ad', 'Responsive display ad for category pages')}
 
     <div class="grid-3">
       ${list.map(c => `
@@ -1555,14 +1536,14 @@ function renderBlog() {
     ], '/blog')}
 
     <div style="margin-bottom:20px;">
-      <h1 style="font-size:1.55rem; font-weight:800; margin-bottom:6px;">OmniCalc Blog &amp; Guides</h1>
+      <h1 style="font-size:clamp(1.3rem, 3.8vw, 1.55rem); font-weight:800; margin-bottom:6px;">OmniCalc Blog &amp; Guides</h1>
       <p style="color:var(--text-muted); font-size:0.92rem;">Clear guides explaining financial formulas, health metrics, retirement planning, and unit conversions.</p>
     </div>
 
     <div class="grid-3">
       ${BLOG_POSTS.map(post => `
         <div class="card card-click" onclick="navigate('article', '${post.id}')">
-          <div style="height:105px; border-radius:12px; background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(59,130,246,0.16)); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; margin-bottom:14px; padding:12px; text-align:center; font-weight:800; color:var(--emerald); font-size:0.88rem;">
+          <div style="min-height:92px; border-radius:12px; background:linear-gradient(135deg, rgba(16,185,129,0.16), rgba(59,130,246,0.16)); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; margin-bottom:14px; padding:12px; text-align:center; font-weight:800; color:var(--emerald); font-size:0.86rem;">
             ${post.title}
           </div>
           <div style="font-size:0.75rem; color:var(--text-dim); margin-bottom:6px;">${post.date} • ${post.readTime}</div>
@@ -1589,11 +1570,10 @@ function renderArticle(articleId) {
     <div class="calc-layout">
       <article class="calc-box prose">
         <div style="font-size:0.8rem; color:var(--emerald); font-weight:700; margin-bottom:6px;">${post.date} • ${post.readTime}</div>
-        <h1 style="font-size:1.5rem; font-weight:800; line-height:1.35; margin-bottom:10px;">${post.title}</h1>
+        <h1 style="font-size:clamp(1.25rem, 3.8vw, 1.5rem); font-weight:800; line-height:1.35; margin-bottom:10px;">${post.title}</h1>
         <div style="font-size:0.82rem; color:var(--text-dim); margin-bottom:18px; padding-bottom:12px; border-bottom:1px solid var(--border);">
           By ${post.author}
         </div>
-        ${renderAdBanner('In-Article Ad Slot', 'Advertisement slot inside article content')}
         ${post.body.map(p => `<p>${p}</p>`).join('')}
         ${relCalc ? `
           <div class="result-panel" style="margin-top:20px;">
@@ -1614,7 +1594,6 @@ function renderArticle(articleId) {
             </div>
           `).join('')}
         </div>
-        ${renderAdBanner('Sidebar Ad (300×250)', 'Desktop sidebar advertisement slot')}
       </aside>
     </div>
   `;
@@ -1628,7 +1607,7 @@ function renderAbout() {
     ], '/about')}
 
     <div class="calc-box prose">
-      <h1 style="font-size:1.55rem; font-weight:800; margin-bottom:12px;">About OmniCalc</h1>
+      <h1 style="font-size:clamp(1.3rem, 3.8vw, 1.55rem); font-weight:800; margin-bottom:12px;">About OmniCalc</h1>
       <p>OmniCalc is a fast, mobile-first online calculator hub built to deliver clear formulas, visual breakdowns, and instant calculations across finance, health &amp; fitness, math, and conversions.</p>
       <div class="breakdown-grid" style="margin-top:18px;">
         <div class="stat-mini"><span>Active Calculators</span><strong>47 Tools</strong></div>
@@ -1648,8 +1627,8 @@ function renderContact() {
     ], '/contact')}
 
     <div class="calc-box" style="max-width:680px; margin:0 auto;">
-      <h1 style="font-size:1.5rem; font-weight:800; margin-bottom:6px;">Contact Us</h1>
-      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">Have feedback, an affiliate/ad inquiry, or a calculator request? Send a message below.</p>
+      <h1 style="font-size:clamp(1.25rem, 3.8vw, 1.5rem); font-weight:800; margin-bottom:6px;">Contact Us</h1>
+      <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;">Have feedback or a calculator request? Send a message below.</p>
       <div class="form-grid">
         <div class="field"><label>Full Name</label><input type="text" id="contactName" placeholder="Your name" /></div>
         <div class="field"><label>Email Address</label><input type="email" id="contactEmail" placeholder="you@example.com" /></div>
@@ -1699,18 +1678,16 @@ function renderCalculatorPage(calcId) {
             <span class="badge" style="background:${cat.bg}; color:${cat.color};">${cat.name}</span>
             <span style="font-size:0.76rem; color:var(--text-dim);">Live Calculation</span>
           </div>
-          <h1 style="font-size:1.5rem; font-weight:800; margin-bottom:6px;">${calc.name}</h1>
+          <h1 style="font-size:clamp(1.25rem, 3.8vw, 1.5rem); font-weight:800; margin-bottom:6px;">${calc.name}</h1>
           <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">${calc.desc}</p>
           <div id="calcToolWorkspace"></div>
         </div>
-
-        ${renderAdBanner('In-Content Calculator Ad', 'Responsive ad placement directly below the calculator')}
 
         <div class="calc-box prose" style="margin-top:20px;">
           <h2 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">How the ${calc.name} Works</h2>
           <p>${calc.desc}</p>
           <h3>Formula Used</h3>
-          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color:var(--emerald); font-size:0.86rem; margin-bottom:12px; overflow-x:auto;">
+          <div style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color:var(--emerald); font-size:0.84rem; margin-bottom:12px; overflow-x:auto;">
             ${calc.formula}
           </div>
           <h3>Example Calculation</h3>
@@ -1725,18 +1702,16 @@ function renderCalculatorPage(calcId) {
           <h3 style="font-size:0.96rem; font-weight:800; margin-bottom:12px;">Related Calculators</h3>
           <div style="display:flex; flex-direction:column; gap:8px;">
             ${related.map(r => `
-              <div onclick="navigate('calc', '${r.id}')" style="padding:9px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:11px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;">
+              <div onclick="navigate('calc', '${r.id}')" style="padding:9px 12px; background:var(--bg-input); border:1px solid var(--border); border-radius:11px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <span style="font-size:0.84rem; font-weight:700;">${r.name}</span>
-                <span style="font-size:0.75rem; color:${cat.color};">→</span>
+                <span style="font-size:0.75rem; color:${cat.color}; flex-shrink:0;">→</span>
               </div>
             `).join('')}
           </div>
         </div>
 
-        ${renderAdBanner('Sidebar Ad (300×250)', 'Desktop sidebar advertisement slot')}
-
         <div class="affiliate-card">
-          <span class="badge" style="background:var(--blue-soft); color:var(--blue); margin-bottom:8px;">Partner Spotlight</span>
+          <span class="badge" style="background:var(--blue-soft); color:var(--blue); margin-bottom:8px;">Featured Guide</span>
           <h4 style="font-size:0.95rem; font-weight:800; margin-bottom:6px;">${cat.affiliateTitle}</h4>
           <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">${cat.affiliateDesc}</p>
           <button class="btn btn-secondary" style="width:100%; font-size:0.82rem;" onclick="navigate('contact')">Learn More</button>
@@ -2147,8 +2122,8 @@ function mountCalculatorEngine(calcId) {
     ];
     ws.innerHTML = `
       <div class="sci-screen">
-        <input type="text" id="sciInput" value="${window.sciExpr}" oninput="window.sciExpr=this.value; evalSci()" style="width:100%; background:transparent; border:none; color:var(--text-muted); font-family:monospace; font-size:1rem; text-align:right; outline:none;" />
-        <div id="sciResult" style="font-family:monospace; font-size:1.75rem; font-weight:800; color:var(--emerald);">= 0</div>
+        <input type="text" id="sciInput" value="${window.sciExpr}" oninput="window.sciExpr=this.value; evalSci()" style="width:100%; background:transparent; border:none; color:var(--text-muted); font-family:monospace; font-size:0.95rem; text-align:right; outline:none;" />
+        <div id="sciResult" style="font-family:monospace; font-size:1.55rem; font-weight:800; color:var(--emerald);">= 0</div>
       </div>
       <div class="sci-grid">
         ${keys.flat().map(k => {
